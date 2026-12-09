@@ -84,7 +84,7 @@ export function RunDetailPage() {
     if (!run || accountId == null || !window.confirm('この実走ログを削除しますか？')) return
     setIsDeleting(true)
     try { await deleteRun(run.id, accountId); navigate('/mypage?tab=runs', { replace: true }) }
-    catch (error) { console.error('実走ログを削除できませんでした', error); setIsDeleting(false); window.alert('実走ログを削除できませんでした。') }
+    catch (error) { console.error('実走ログを削除できませんでした', error); setIsDeleting(false); window.alert(error instanceof Error ? error.message : '実走ログを削除できませんでした。') }
   }
 
   const saveElevation = useCallback(async (profile: ElevationProfile, source: ElevationSource) => {

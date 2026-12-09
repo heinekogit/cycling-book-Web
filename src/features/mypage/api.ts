@@ -1,4 +1,5 @@
 import { supabase } from '../../lib/supabase'
+import { deleteOwnedRecordWithPhotos } from './delete-owned-record'
 
 export type MyRoute = {
   id: string | number
@@ -91,6 +92,5 @@ export async function getMyRuns(accountId: string | number) {
 }
 
 export async function deleteOwnedRecord(table: 'routes' | 'runs', id: string | number, accountId: string | number) {
-  const { error } = await supabase.from(table).delete().eq('id', id).eq('account_id', accountId)
-  if (error) throw error
+  await deleteOwnedRecordWithPhotos(table, id, accountId)
 }
