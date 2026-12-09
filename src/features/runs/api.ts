@@ -72,6 +72,6 @@ export async function getConvertedRouteForRun(runId: string | number, accountId:
 }
 
 export async function deleteRun(runId: string | number, accountId: string | number) {
-  const { error } = await supabase.from('runs').delete().eq('id', runId).eq('account_id', accountId)
-  if (error) throw error
+  const { deleteOwnedRecordWithPhotos } = await import('../mypage/delete-owned-record')
+  await deleteOwnedRecordWithPhotos('runs', runId, accountId)
 }

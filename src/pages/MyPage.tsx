@@ -54,7 +54,7 @@ export function MyPage() {
       setMessage(t('mypage.deleted', { type: label }))
     } catch (error) {
       console.error(`${label}を削除できませんでした`, error)
-      setMessage(t('mypage.deleteError', { type: label }))
+      setMessage(error instanceof Error ? error.message : t('mypage.deleteError', { type: label }))
     }
   }
 
