@@ -278,7 +278,7 @@ export function RouteDetailPage() {
         <section className="privacy-check-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-check-title">
           <div className="privacy-check-heading"><div><p className="eyebrow">PRIVACY ZONE</p><h2 id="privacy-check-title">{t('route.privacyTitle')}</h2></div><button type="button" aria-label={t('route.privacyCancel')} onClick={() => setPrivacyCheck(null)}>×</button></div>
           <p className={`privacy-check-result privacy-check-${privacyCheck.status}`}>{privacyCheck.status === 'ready' ? '公開されるルートを確認してください。' : t('route.privacyMissing')}</p>
-          {privacyCheck.home && <><label className="privacy-filter-toggle"><input type="checkbox" checked={privacyCheck.filterEnabled} onChange={(event) => setPrivacyCheck((current) => current ? { ...current, filterEnabled: event.target.checked } : current)} /><span>ホーム地点から500m以内を公開ルートから除外する</span></label><RouteMap points={privacyPreviewPoints} privacyZone={{ center: privacyCheck.home, radius: 500 }} splitOnGaps /><p className="privacy-check-distance">ホーム地点と元ルートの最短距離：約{Math.max(0, Math.round(privacyCheck.minimumDistance ?? 0))}m</p><p className="privacy-check-note">{privacyCheck.filterEnabled ? '赤い円内の区間と写真は公開されません。元のマイルートは変更されません。' : 'フィルターがオフです。ホーム地点付近を含む元の軌跡がそのまま公開されます。'} {t('route.privacyNote')}</p>{privacyCheck.filterEnabled && privacySegments.length === 0 && <p className="privacy-check-result privacy-check-blocked">500m圏外に公開できる区間がありません。</p>}</>}
+          {privacyCheck.home && <><label className="privacy-filter-toggle"><input type="checkbox" checked={privacyCheck.filterEnabled} onChange={(event) => setPrivacyCheck((current) => current ? { ...current, filterEnabled: event.target.checked } : current)} /><span>ホーム地点から500m以内を公開ルートから除外する</span></label><RouteMap points={privacyPreviewPoints} privacyZone={{ center: privacyCheck.home, radius: 500 }} splitOnGaps /><p className="privacy-check-distance">ホーム地点と元ルートの最短距離：約{Math.max(0, Math.round(privacyCheck.minimumDistance ?? 0))}m</p><p className="privacy-check-note">{privacyCheck.filterEnabled ? '赤い円内の区間と写真は公開されません。元のマイルートは変更されません。' : 'フィルターがオフです。ホーム地点付近を含む元の軌跡がそのまま公開されます。'} {t('route.privacyNote')}</p><p className="privacy-check-note">{t('route.privacyDisclosure')}</p>{privacyCheck.filterEnabled && privacySegments.length === 0 && <p className="privacy-check-result privacy-check-blocked">500m圏外に公開できる区間がありません。</p>}</>}
           <div className="privacy-check-actions">
             <button className="button button-quiet" type="button" onClick={() => setPrivacyCheck(null)}>{t('route.privacyCancel')}</button>
             {privacyCheck.status === 'missing' && <Link className="button button-primary" to="/profile">{t('route.privacyProfile')}</Link>}
@@ -309,6 +309,7 @@ export function RouteDetailPage() {
       </section>}
 
       <RouteMap points={visiblePoints} photos={visiblePhotos} markers={visibleMarkers} showDirectionArrows activeDistanceM={activeDistanceM} onActiveDistanceChange={setActiveDistanceM} />
+      {route.is_public && <p className="privacy-check-note">{t('route.safetyNotice')}</p>}
 
       <ElevationPanel points={visiblePoints} record={isShowingPublicVersion ? undefined : route} onProfileResolved={canEdit && !isShowingPublicVersion ? saveElevation : undefined} activeDistanceM={activeDistanceM} onActiveDistanceChange={setActiveDistanceM} />
 
