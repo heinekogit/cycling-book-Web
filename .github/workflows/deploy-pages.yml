@@ -25,6 +25,7 @@ jobs:
       VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       VITE_MAPBOX_TOKEN: ${{ secrets.VITE_MAPBOX_TOKEN }}
       VITE_LOCATIONIQ_TOKEN: ${{ secrets.LOCATIONIQ_PUBLIC_TOKEN }}
+      PAGES_CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -44,7 +45,15 @@ jobs:
           test -n "$VITE_LOCATIONIQ_TOKEN"
 
       - name: Build site
-        run: npm run build
+        run: |
+          if [ -n "$PAGES_CUSTOM_DOMAIN" ] && [ "$PAGES_CUSTOM_DOMAIN" != 'www.cycling-book.com' ]; then
+            echo 'Unsupported Pages custom domain' >&2
+            exit 1
+          fi
+          npm run build
+          if [ -n "$PAGES_CUSTOM_DOMAIN" ]; then
+            printf '%s\n' "$PAGES_CUSTOM_DOMAIN" > dist/CNAME
+          fi
 
       - name: Add single-page app fallback
         run: cp dist/index.html dist/404.html
